@@ -1,0 +1,152 @@
+{
+  "triggers": [
+    {
+      "id": "socket_mode_changed",
+      "title": {
+        "en": "Mode changed"
+      },
+      "titleFormatted": {
+        "en": "Mode changed to [[mode]]"
+      },
+      "args": [
+        {
+          "name": "mode",
+          "type": "dropdown",
+          "title": {
+            "en": "Mode"
+          },
+          "values": [
+            {
+              "id": "off",
+              "label": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "smart",
+              "label": {
+                "en": "Smart"
+              }
+            },
+            {
+              "id": "now",
+              "label": {
+                "en": "On"
+              }
+            }
+          ]
+        }
+      ],
+      "tokens": [
+        {
+          "name": "mode",
+          "type": "string",
+          "title": {
+            "en": "Mode"
+          },
+          "example": {
+            "en": "smart"
+          }
+        }
+      ]
+    },
+    {
+      "id": "socket_started",
+      "title": {
+        "en": "Running started"
+      }
+    },
+    {
+      "id": "socket_stopped",
+      "title": {
+        "en": "Running stopped"
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "id": "socket_mode_is",
+      "title": {
+        "en": "Mode !{{is|is not}}"
+      },
+      "titleFormatted": {
+        "en": "Mode !{{is|is not}} [[mode]]"
+      },
+      "args": [
+        {
+          "name": "mode",
+          "type": "dropdown",
+          "title": {
+            "en": "Mode"
+          },
+          "values": [
+            {
+              "id": "off",
+              "label": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "smart",
+              "label": {
+                "en": "Smart"
+              }
+            },
+            {
+              "id": "now",
+              "label": {
+                "en": "On"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "socket_is_running",
+      "title": {
+        "en": "!{{Is|Is not}} running"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "socket_set_mode",
+      "title": {
+        "en": "Set mode"
+      },
+      "titleFormatted": {
+        "en": "Set mode to [[mode]]"
+      },
+      "args": [
+        {
+          "name": "mode",
+          "type": "dropdown",
+          "title": {
+            "en": "Mode"
+          },
+          "values": [
+            {
+              "id": "off",
+              "label": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "smart",
+              "label": {
+                "en": "Smart"
+              }
+            },
+            {
+              "id": "now",
+              "label": {
+                "en": "On"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

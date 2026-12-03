@@ -1,0 +1,10 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Charging point"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/evcc_charging.svg"
+}

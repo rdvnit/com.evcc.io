@@ -1,0 +1,105 @@
+{
+  "name": {
+    "en": "Vehicle"
+  },
+  "class": "car",
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "capabilities": [
+    "measure_battery",
+    "ev_charging_state",
+    "evcc_vehicle_range",
+    "evcc_vehicle_odometer",
+    "evcc_target_soc",
+    "evcc_min_soc",
+    "evcc_vehicle_plan",
+    "evcc_vehicle_loadpoint",
+    "evcc_connected",
+    "evcc_charging"
+  ],
+  "capabilitiesOptions": {
+    "measure_battery": {
+      "title": {
+        "en": "Vehicle battery"
+      }
+    },
+    "evcc_target_soc": {
+      "title": {
+        "en": "Charge limit"
+      }
+    },
+    "evcc_connected": {
+      "title": {
+        "en": "At a charging point"
+      }
+    }
+  },
+  "energy": {
+    "electricCar": true
+  },
+  "images": {
+    "small": "/drivers/vehicle/assets/images/small.png",
+    "large": "/drivers/vehicle/assets/images/large.png",
+    "xlarge": "/drivers/vehicle/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "connect_v8"
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "options": {
+        "singular": false
+      },
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "settings": [
+    {
+      "id": "host",
+      "type": "text",
+      "label": {
+        "en": "evcc URL"
+      },
+      "value": "http://",
+      "hint": {
+        "en": "Base URL of your evcc instance, e.g. http://192.168.1.50:7070"
+      }
+    },
+    {
+      "id": "password",
+      "type": "password",
+      "label": {
+        "en": "Password (optional)"
+      },
+      "value": "",
+      "hint": {
+        "en": "Only needed if your evcc instance has a login password configured"
+      }
+    },
+    {
+      "id": "pollInterval",
+      "type": "number",
+      "label": {
+        "en": "Update interval (seconds)"
+      },
+      "value": 10,
+      "min": 5,
+      "max": 300,
+      "hint": {
+        "en": "How often Homey polls evcc for updates. Devices on the same evcc instance share one request."
+      }
+    }
+  ]
+}

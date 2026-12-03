@@ -15,6 +15,7 @@
     "measure_battery",
     "measure_power",
     "meter_power",
+    "evcc_session_energy",
     "evcc_connected",
     "evcc_charging",
     "evcc_vehicle_range"
@@ -27,7 +28,7 @@
     },
     "meter_power": {
       "title": {
-        "en": "Session energy"
+        "en": "Total energy"
       }
     },
     "measure_battery": {

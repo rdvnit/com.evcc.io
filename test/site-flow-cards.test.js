@@ -97,7 +97,10 @@ test('skips grid triggers when no grid meter is configured', () => {
 test('site conditions compare against the current capability values', async () => {
   const listeners = {};
   const app = Object.create(EvccApp.prototype);
-  const card = (id) => ({ registerRunListener: (fn) => { listeners[id] = fn; return card(id); } });
+  const card = (id) => ({
+    registerRunListener: (fn) => { listeners[id] = fn; return card(id); },
+    registerArgumentAutocompleteListener: () => card(id),
+  });
   app.homey = {
     flow: { getDeviceTriggerCard: card, getActionCard: card, getConditionCard: card },
   };

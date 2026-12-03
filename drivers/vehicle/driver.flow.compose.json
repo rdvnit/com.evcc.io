@@ -1,0 +1,199 @@
+{
+  "triggers": [
+    {
+      "id": "vehicle_plugged_in",
+      "title": {
+        "en": "Vehicle plugged in"
+      },
+      "hint": {
+        "en": "The vehicle was connected to an evcc charging point."
+      },
+      "tokens": [
+        {
+          "name": "loadpoint",
+          "type": "string",
+          "title": {
+            "en": "Charging point"
+          },
+          "example": {
+            "en": "Garage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vehicle_unplugged",
+      "title": {
+        "en": "Vehicle unplugged"
+      },
+      "tokens": [
+        {
+          "name": "loadpoint",
+          "type": "string",
+          "title": {
+            "en": "Charging point"
+          },
+          "example": {
+            "en": "Garage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vehicle_charging_started",
+      "title": {
+        "en": "Vehicle started charging"
+      }
+    },
+    {
+      "id": "vehicle_charging_stopped",
+      "title": {
+        "en": "Vehicle stopped charging"
+      }
+    },
+    {
+      "id": "vehicle_limit_reached",
+      "title": {
+        "en": "Vehicle charge limit reached"
+      },
+      "tokens": [
+        {
+          "name": "soc",
+          "type": "number",
+          "title": {
+            "en": "Battery level"
+          },
+          "example": 80
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "vehicle_is_plugged_in",
+      "title": {
+        "en": "Vehicle !{{is|is not}} plugged in"
+      }
+    },
+    {
+      "id": "vehicle_has_plan",
+      "title": {
+        "en": "Vehicle !{{has|has no}} charging plan"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "set_vehicle_limit_soc",
+      "title": {
+        "en": "Set charge limit"
+      },
+      "titleFormatted": {
+        "en": "Set charge limit to [[soc]]%"
+      },
+      "args": [
+        {
+          "name": "soc",
+          "type": "number",
+          "title": {
+            "en": "Charge limit"
+          },
+          "min": 20,
+          "max": 100,
+          "step": 5,
+          "placeholder": {
+            "en": "80"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_vehicle_min_soc",
+      "title": {
+        "en": "Set minimum charge"
+      },
+      "titleFormatted": {
+        "en": "Set minimum charge to [[soc]]%"
+      },
+      "hint": {
+        "en": "evcc charges at full speed up to this level, whatever the mode. 0 disables it."
+      },
+      "args": [
+        {
+          "name": "soc",
+          "type": "number",
+          "title": {
+            "en": "Minimum charge"
+          },
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "placeholder": {
+            "en": "20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_vehicle_plan",
+      "title": {
+        "en": "Set charging plan"
+      },
+      "titleFormatted": {
+        "en": "Charge to [[soc]]% by [[time]]"
+      },
+      "hint": {
+        "en": "Uses the next occurrence of the time in Homey's time zone."
+      },
+      "args": [
+        {
+          "name": "soc",
+          "type": "number",
+          "title": {
+            "en": "Target"
+          },
+          "min": 1,
+          "max": 100,
+          "step": 5,
+          "placeholder": {
+            "en": "80"
+          }
+        },
+        {
+          "name": "time",
+          "type": "time",
+          "title": {
+            "en": "Ready by"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clear_vehicle_plan",
+      "title": {
+        "en": "Remove charging plan"
+      }
+    },
+    {
+      "id": "assign_vehicle_loadpoint",
+      "title": {
+        "en": "Assign to charging point"
+      },
+      "titleFormatted": {
+        "en": "Assign to [[loadpoint]]"
+      },
+      "args": [
+        {
+          "name": "loadpoint",
+          "type": "autocomplete",
+          "title": {
+            "en": "Charging point"
+          },
+          "placeholder": {
+            "en": "Garage"
+          }
+        }
+      ]
+    }
+  ]
+}

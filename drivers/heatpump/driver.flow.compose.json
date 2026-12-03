@@ -1,0 +1,179 @@
+{
+  "triggers": [
+    {
+      "id": "heatpump_mode_changed",
+      "title": {
+        "en": "Mode changed"
+      },
+      "titleFormatted": {
+        "en": "Mode changed to [[mode]]"
+      },
+      "args": [
+        {
+          "name": "mode",
+          "type": "dropdown",
+          "title": {
+            "en": "Mode"
+          },
+          "values": [
+            {
+              "id": "off",
+              "label": {
+                "en": "Normal"
+              }
+            },
+            {
+              "id": "smart",
+              "label": {
+                "en": "Smart"
+              }
+            },
+            {
+              "id": "now",
+              "label": {
+                "en": "Boost"
+              }
+            }
+          ]
+        }
+      ],
+      "tokens": [
+        {
+          "name": "mode",
+          "type": "string",
+          "title": {
+            "en": "Mode"
+          },
+          "example": {
+            "en": "smart"
+          }
+        }
+      ]
+    },
+    {
+      "id": "heatpump_started",
+      "title": {
+        "en": "Heating started"
+      }
+    },
+    {
+      "id": "heatpump_stopped",
+      "title": {
+        "en": "Heating stopped"
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "id": "heatpump_mode_is",
+      "title": {
+        "en": "Mode !{{is|is not}}"
+      },
+      "titleFormatted": {
+        "en": "Mode !{{is|is not}} [[mode]]"
+      },
+      "args": [
+        {
+          "name": "mode",
+          "type": "dropdown",
+          "title": {
+            "en": "Mode"
+          },
+          "values": [
+            {
+              "id": "off",
+              "label": {
+                "en": "Normal"
+              }
+            },
+            {
+              "id": "smart",
+              "label": {
+                "en": "Smart"
+              }
+            },
+            {
+              "id": "now",
+              "label": {
+                "en": "Boost"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heatpump_is_running",
+      "title": {
+        "en": "!{{Is|Is not}} heating"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "heatpump_set_mode",
+      "title": {
+        "en": "Set mode"
+      },
+      "titleFormatted": {
+        "en": "Set mode to [[mode]]"
+      },
+      "args": [
+        {
+          "name": "mode",
+          "type": "dropdown",
+          "title": {
+            "en": "Mode"
+          },
+          "values": [
+            {
+              "id": "off",
+              "label": {
+                "en": "Normal"
+              }
+            },
+            {
+              "id": "smart",
+              "label": {
+                "en": "Smart"
+              }
+            },
+            {
+              "id": "now",
+              "label": {
+                "en": "Boost"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heatpump_set_temperature_limit",
+      "title": {
+        "en": "Set temperature limit"
+      },
+      "titleFormatted": {
+        "en": "Set temperature limit to [[temperature]] °C"
+      },
+      "hint": {
+        "en": "Applies to the current session. 0 removes the limit."
+      },
+      "args": [
+        {
+          "name": "temperature",
+          "type": "number",
+          "title": {
+            "en": "Temperature"
+          },
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "placeholder": {
+            "en": "55"
+          }
+        }
+      ]
+    }
+  ]
+}

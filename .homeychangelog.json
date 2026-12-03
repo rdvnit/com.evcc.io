@@ -16,5 +16,8 @@
   },
   "1.2.1": {
     "en": "Added an optional battery power sign reversal setting, kept battery charging and discharging Flow conditions aligned with evcc regardless of that setting, and improved pairing with bare IP addresses and DNS hostnames."
+  },
+  "1.3.0": {
+    "en": "Added Vehicle, Meter, Single battery, Heat pump and Smart socket devices. Vehicles show battery level, range, odometer and charging plan, with flows for charge limit, minimum charge and plans. Solar meters now feed Homey Energy. Added site Flow cards for solar, grid and home power, and for grid export and import. Charging point energy now uses the lifetime meter reading, and the energy widget no longer breaks when evcc is unreachable."
   }
 }

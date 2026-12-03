@@ -1,0 +1,89 @@
+{
+  "name": {
+    "en": "Meter"
+  },
+  "class": "solarpanel",
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "capabilities": [
+    "measure_power",
+    "meter_power"
+  ],
+  "capabilitiesOptions": {
+    "measure_power": {
+      "title": {
+        "en": "Power"
+      }
+    },
+    "meter_power": {
+      "title": {
+        "en": "Total energy"
+      }
+    }
+  },
+  "images": {
+    "small": "/drivers/meter/assets/images/small.png",
+    "large": "/drivers/meter/assets/images/large.png",
+    "xlarge": "/drivers/meter/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "connect_v8"
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "options": {
+        "singular": false
+      },
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "settings": [
+    {
+      "id": "host",
+      "type": "text",
+      "label": {
+        "en": "evcc URL"
+      },
+      "value": "http://",
+      "hint": {
+        "en": "Base URL of your evcc instance, e.g. http://192.168.1.50:7070"
+      }
+    },
+    {
+      "id": "password",
+      "type": "password",
+      "label": {
+        "en": "Password (optional)"
+      },
+      "value": "",
+      "hint": {
+        "en": "Only needed if your evcc instance has a login password configured"
+      }
+    },
+    {
+      "id": "pollInterval",
+      "type": "number",
+      "label": {
+        "en": "Update interval (seconds)"
+      },
+      "value": 10,
+      "min": 5,
+      "max": 300,
+      "hint": {
+        "en": "How often Homey polls evcc for updates. Devices on the same evcc instance share one request."
+      }
+    }
+  ]
+}

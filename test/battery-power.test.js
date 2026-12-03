@@ -31,7 +31,7 @@ const conditions = {};
 const app = new appModule.exports();
 app.homey = { flow: {
   getDeviceTriggerCard: () => ({ registerRunListener: () => {} }),
-  getActionCard: () => ({ registerRunListener: () => {} }),
+  getActionCard: () => ({ registerRunListener() { return this; }, registerArgumentAutocompleteListener() { return this; } }),
   getConditionCard: (id) => ({ registerRunListener: (listener) => { conditions[id] = listener; } }),
 } };
 app._registerFlowCards();

@@ -10,8 +10,16 @@ function getDevice(homey, deviceId) {
 }
 
 async function getState(device) {
-  const { site, loadpoints } = await device._poll();
-  const normalizedLoadpoints = loadpoints.map((lp) => ({
+  const snapshot = await device._poll();
+  // The site device swallows poll errors (and marks itself unavailable), so a
+  // missing snapshot means evcc could not be reached. Report that instead of
+  // failing on the destructuring below.
+  if (!snapshot || !snapshot.site) {
+    const reason = device._lastPollError ? `: ${device._lastPollError}` : '';
+    throw new Error(`Could not reach evcc${reason}`);
+  }
+  const { site, loadpoints } = snapshot;
+  const normalizedLoadpoints = (loadpoints || []).map((lp) => ({
     ...lp,
     chargePower: typeof lp.chargePower === 'number' ? Math.round(lp.chargePower) : lp.chargePower,
     chargedEnergyWh: typeof lp.chargedEnergy === 'number' ? Math.round(lp.chargedEnergy * 1000) : null,

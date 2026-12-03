@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 
-for (const driver of ['battery', 'loadpoint', 'site']) {
+for (const driver of ['battery', 'battery_unit', 'heatpump', 'loadpoint', 'meter', 'site', 'socket', 'vehicle']) {
   test(`${driver} pairing styles do not leak into Homey's device list`, () => {
     const driverPath = path.join(__dirname, '..', 'drivers', driver);
     const compose = JSON.parse(fs.readFileSync(path.join(driverPath, 'driver.compose.json'), 'utf8'));

@@ -1,8 +1,8 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.evcc.io",
-  "version": "1.2.0",
-  "compatibility": ">=12.3.0",
+  "version": "1.3.0",
+  "compatibility": ">=12.4.5",
   "sdk": 3,
   "platforms": [
     "local"
@@ -151,6 +151,87 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=battery"
+          }
+        ]
+      },
+      {
+        "id": "heatpump_mode_changed",
+        "title": {
+          "en": "Mode changed"
+        },
+        "titleFormatted": {
+          "en": "Mode changed to [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode"
+            },
+            "values": [
+              {
+                "id": "off",
+                "label": {
+                  "en": "Normal"
+                }
+              },
+              {
+                "id": "smart",
+                "label": {
+                  "en": "Smart"
+                }
+              },
+              {
+                "id": "now",
+                "label": {
+                  "en": "Boost"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "mode",
+            "type": "string",
+            "title": {
+              "en": "Mode"
+            },
+            "example": {
+              "en": "smart"
+            }
+          }
+        ]
+      },
+      {
+        "id": "heatpump_started",
+        "title": {
+          "en": "Heating started"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          }
+        ]
+      },
+      {
+        "id": "heatpump_stopped",
+        "title": {
+          "en": "Heating stopped"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
           }
         ]
       },
@@ -446,6 +527,189 @@
             "filter": "driver_id=site"
           }
         ]
+      },
+      {
+        "id": "socket_mode_changed",
+        "title": {
+          "en": "Mode changed"
+        },
+        "titleFormatted": {
+          "en": "Mode changed to [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=socket"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode"
+            },
+            "values": [
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off"
+                }
+              },
+              {
+                "id": "smart",
+                "label": {
+                  "en": "Smart"
+                }
+              },
+              {
+                "id": "now",
+                "label": {
+                  "en": "On"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "mode",
+            "type": "string",
+            "title": {
+              "en": "Mode"
+            },
+            "example": {
+              "en": "smart"
+            }
+          }
+        ]
+      },
+      {
+        "id": "socket_started",
+        "title": {
+          "en": "Running started"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=socket"
+          }
+        ]
+      },
+      {
+        "id": "socket_stopped",
+        "title": {
+          "en": "Running stopped"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=socket"
+          }
+        ]
+      },
+      {
+        "id": "vehicle_plugged_in",
+        "title": {
+          "en": "Vehicle plugged in"
+        },
+        "hint": {
+          "en": "The vehicle was connected to an evcc charging point."
+        },
+        "tokens": [
+          {
+            "name": "loadpoint",
+            "type": "string",
+            "title": {
+              "en": "Charging point"
+            },
+            "example": {
+              "en": "Garage"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "vehicle_unplugged",
+        "title": {
+          "en": "Vehicle unplugged"
+        },
+        "tokens": [
+          {
+            "name": "loadpoint",
+            "type": "string",
+            "title": {
+              "en": "Charging point"
+            },
+            "example": {
+              "en": "Garage"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "vehicle_charging_started",
+        "title": {
+          "en": "Vehicle started charging"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "vehicle_charging_stopped",
+        "title": {
+          "en": "Vehicle stopped charging"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "vehicle_limit_reached",
+        "title": {
+          "en": "Vehicle charge limit reached"
+        },
+        "tokens": [
+          {
+            "name": "soc",
+            "type": "number",
+            "title": {
+              "en": "Battery level"
+            },
+            "example": 80
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
       }
     ],
     "conditions": [
@@ -534,6 +798,62 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=battery"
+          }
+        ]
+      },
+      {
+        "id": "heatpump_mode_is",
+        "title": {
+          "en": "Mode !{{is|is not}}"
+        },
+        "titleFormatted": {
+          "en": "Mode !{{is|is not}} [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode"
+            },
+            "values": [
+              {
+                "id": "off",
+                "label": {
+                  "en": "Normal"
+                }
+              },
+              {
+                "id": "smart",
+                "label": {
+                  "en": "Smart"
+                }
+              },
+              {
+                "id": "now",
+                "label": {
+                  "en": "Boost"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "heatpump_is_running",
+        "title": {
+          "en": "!{{Is|Is not}} heating"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
           }
         ]
       },
@@ -746,6 +1066,88 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=site"
+          }
+        ]
+      },
+      {
+        "id": "socket_mode_is",
+        "title": {
+          "en": "Mode !{{is|is not}}"
+        },
+        "titleFormatted": {
+          "en": "Mode !{{is|is not}} [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=socket"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode"
+            },
+            "values": [
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off"
+                }
+              },
+              {
+                "id": "smart",
+                "label": {
+                  "en": "Smart"
+                }
+              },
+              {
+                "id": "now",
+                "label": {
+                  "en": "On"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "socket_is_running",
+        "title": {
+          "en": "!{{Is|Is not}} running"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=socket"
+          }
+        ]
+      },
+      {
+        "id": "vehicle_is_plugged_in",
+        "title": {
+          "en": "Vehicle !{{is|is not}} plugged in"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "vehicle_has_plan",
+        "title": {
+          "en": "Vehicle !{{has|has no}} charging plan"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
           }
         ]
       }
@@ -967,6 +1369,81 @@
         ]
       },
       {
+        "id": "heatpump_set_mode",
+        "title": {
+          "en": "Set mode"
+        },
+        "titleFormatted": {
+          "en": "Set mode to [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode"
+            },
+            "values": [
+              {
+                "id": "off",
+                "label": {
+                  "en": "Normal"
+                }
+              },
+              {
+                "id": "smart",
+                "label": {
+                  "en": "Smart"
+                }
+              },
+              {
+                "id": "now",
+                "label": {
+                  "en": "Boost"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "heatpump_set_temperature_limit",
+        "title": {
+          "en": "Set temperature limit"
+        },
+        "titleFormatted": {
+          "en": "Set temperature limit to [[temperature]] °C"
+        },
+        "hint": {
+          "en": "Applies to the current session. 0 removes the limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "title": {
+              "en": "Temperature"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "placeholder": {
+              "en": "55"
+            }
+          }
+        ]
+      },
+      {
         "id": "set_charge_mode",
         "title": {
           "en": "Set charging mode"
@@ -1135,6 +1612,188 @@
             "step": 1
           }
         ]
+      },
+      {
+        "id": "socket_set_mode",
+        "title": {
+          "en": "Set mode"
+        },
+        "titleFormatted": {
+          "en": "Set mode to [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=socket"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode"
+            },
+            "values": [
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off"
+                }
+              },
+              {
+                "id": "smart",
+                "label": {
+                  "en": "Smart"
+                }
+              },
+              {
+                "id": "now",
+                "label": {
+                  "en": "On"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_vehicle_limit_soc",
+        "title": {
+          "en": "Set charge limit"
+        },
+        "titleFormatted": {
+          "en": "Set charge limit to [[soc]]%"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "name": "soc",
+            "type": "number",
+            "title": {
+              "en": "Charge limit"
+            },
+            "min": 20,
+            "max": 100,
+            "step": 5,
+            "placeholder": {
+              "en": "80"
+            }
+          }
+        ]
+      },
+      {
+        "id": "set_vehicle_min_soc",
+        "title": {
+          "en": "Set minimum charge"
+        },
+        "titleFormatted": {
+          "en": "Set minimum charge to [[soc]]%"
+        },
+        "hint": {
+          "en": "evcc charges at full speed up to this level, whatever the mode. 0 disables it."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "name": "soc",
+            "type": "number",
+            "title": {
+              "en": "Minimum charge"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "placeholder": {
+              "en": "20"
+            }
+          }
+        ]
+      },
+      {
+        "id": "set_vehicle_plan",
+        "title": {
+          "en": "Set charging plan"
+        },
+        "titleFormatted": {
+          "en": "Charge to [[soc]]% by [[time]]"
+        },
+        "hint": {
+          "en": "Uses the next occurrence of the time in Homey's time zone."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "name": "soc",
+            "type": "number",
+            "title": {
+              "en": "Target"
+            },
+            "min": 1,
+            "max": 100,
+            "step": 5,
+            "placeholder": {
+              "en": "80"
+            }
+          },
+          {
+            "name": "time",
+            "type": "time",
+            "title": {
+              "en": "Ready by"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clear_vehicle_plan",
+        "title": {
+          "en": "Remove charging plan"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "assign_vehicle_loadpoint",
+        "title": {
+          "en": "Assign to charging point"
+        },
+        "titleFormatted": {
+          "en": "Assign to [[loadpoint]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "name": "loadpoint",
+            "type": "autocomplete",
+            "title": {
+              "en": "Charging point"
+            },
+            "placeholder": {
+              "en": "Garage"
+            }
+          }
+        ]
       }
     ]
   },
@@ -1298,6 +1957,256 @@
     },
     {
       "name": {
+        "en": "Single battery"
+      },
+      "class": "battery",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "capabilities": [
+        "measure_power",
+        "measure_battery",
+        "battery_charging_state",
+        "evcc_battery_capacity",
+        "meter_power.charged",
+        "meter_power.discharged"
+      ],
+      "capabilitiesOptions": {
+        "measure_power": {
+          "title": {
+            "en": "Battery power"
+          }
+        },
+        "measure_battery": {
+          "title": {
+            "en": "Battery level"
+          }
+        },
+        "meter_power.charged": {
+          "title": {
+            "en": "Energy charged"
+          }
+        },
+        "meter_power.discharged": {
+          "title": {
+            "en": "Energy discharged"
+          }
+        }
+      },
+      "energy": {
+        "homeBattery": true,
+        "meterPowerImportedCapability": "meter_power.charged",
+        "meterPowerExportedCapability": "meter_power.discharged"
+      },
+      "images": {
+        "small": "/drivers/battery_unit/assets/images/small.png",
+        "large": "/drivers/battery_unit/assets/images/large.png",
+        "xlarge": "/drivers/battery_unit/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "connect_v8"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "options": {
+            "singular": false
+          },
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "id": "host",
+          "type": "text",
+          "label": {
+            "en": "evcc URL"
+          },
+          "value": "http://",
+          "hint": {
+            "en": "Base URL of your evcc instance, e.g. http://192.168.1.50:7070"
+          }
+        },
+        {
+          "id": "password",
+          "type": "password",
+          "label": {
+            "en": "Password (optional)"
+          },
+          "value": "",
+          "hint": {
+            "en": "Only needed if your evcc instance has a login password configured"
+          }
+        },
+        {
+          "id": "pollInterval",
+          "type": "number",
+          "label": {
+            "en": "Update interval (seconds)"
+          },
+          "value": 10,
+          "min": 5,
+          "max": 300,
+          "hint": {
+            "en": "How often Homey polls evcc for updates. Devices on the same evcc instance share one request."
+          }
+        }
+      ],
+      "id": "battery_unit"
+    },
+    {
+      "name": {
+        "en": "Heat pump"
+      },
+      "class": "heatpump",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "capabilities": [
+        "evcc_charge_mode",
+        "measure_temperature",
+        "target_temperature",
+        "measure_power",
+        "meter_power",
+        "evcc_session_energy",
+        "evcc_charging"
+      ],
+      "capabilitiesOptions": {
+        "evcc_charge_mode": {
+          "title": {
+            "en": "Mode"
+          },
+          "values": [
+            {
+              "id": "off",
+              "title": {
+                "en": "Normal"
+              }
+            },
+            {
+              "id": "smart",
+              "title": {
+                "en": "Smart"
+              }
+            },
+            {
+              "id": "now",
+              "title": {
+                "en": "Boost"
+              }
+            }
+          ]
+        },
+        "measure_temperature": {
+          "title": {
+            "en": "Temperature"
+          }
+        },
+        "target_temperature": {
+          "title": {
+            "en": "Temperature limit"
+          },
+          "min": 20,
+          "max": 90,
+          "step": 1
+        },
+        "measure_power": {
+          "title": {
+            "en": "Power"
+          }
+        },
+        "meter_power": {
+          "title": {
+            "en": "Total energy"
+          }
+        },
+        "evcc_charging": {
+          "title": {
+            "en": "Heating"
+          }
+        }
+      },
+      "energy": {
+        "meterPowerImportedCapability": "meter_power"
+      },
+      "images": {
+        "small": "/drivers/heatpump/assets/images/small.png",
+        "large": "/drivers/heatpump/assets/images/large.png",
+        "xlarge": "/drivers/heatpump/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "connect_v8"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "options": {
+            "singular": false
+          },
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "id": "host",
+          "type": "text",
+          "label": {
+            "en": "evcc URL"
+          },
+          "value": "http://",
+          "hint": {
+            "en": "Base URL of your evcc instance, e.g. http://192.168.1.50:7070"
+          }
+        },
+        {
+          "id": "password",
+          "type": "password",
+          "label": {
+            "en": "Password (optional)"
+          },
+          "value": "",
+          "hint": {
+            "en": "Only needed if your evcc instance has a login password configured"
+          }
+        },
+        {
+          "id": "pollInterval",
+          "type": "number",
+          "label": {
+            "en": "Update interval (seconds)"
+          },
+          "value": 10,
+          "min": 5,
+          "max": 300,
+          "hint": {
+            "en": "How often Homey polls evcc for updates. Devices on the same evcc instance share one request."
+          }
+        }
+      ],
+      "id": "heatpump"
+    },
+    {
+      "name": {
         "en": "Charging point"
       },
       "class": "evcharger",
@@ -1313,6 +2222,7 @@
         "measure_battery",
         "measure_power",
         "meter_power",
+        "evcc_session_energy",
         "evcc_connected",
         "evcc_charging",
         "evcc_vehicle_range"
@@ -1325,7 +2235,7 @@
         },
         "meter_power": {
           "title": {
-            "en": "Session energy"
+            "en": "Total energy"
           }
         },
         "measure_battery": {
@@ -1403,6 +2313,96 @@
         }
       ],
       "id": "loadpoint"
+    },
+    {
+      "name": {
+        "en": "Meter"
+      },
+      "class": "solarpanel",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "capabilities": [
+        "measure_power",
+        "meter_power"
+      ],
+      "capabilitiesOptions": {
+        "measure_power": {
+          "title": {
+            "en": "Power"
+          }
+        },
+        "meter_power": {
+          "title": {
+            "en": "Total energy"
+          }
+        }
+      },
+      "images": {
+        "small": "/drivers/meter/assets/images/small.png",
+        "large": "/drivers/meter/assets/images/large.png",
+        "xlarge": "/drivers/meter/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "connect_v8"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "options": {
+            "singular": false
+          },
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "id": "host",
+          "type": "text",
+          "label": {
+            "en": "evcc URL"
+          },
+          "value": "http://",
+          "hint": {
+            "en": "Base URL of your evcc instance, e.g. http://192.168.1.50:7070"
+          }
+        },
+        {
+          "id": "password",
+          "type": "password",
+          "label": {
+            "en": "Password (optional)"
+          },
+          "value": "",
+          "hint": {
+            "en": "Only needed if your evcc instance has a login password configured"
+          }
+        },
+        {
+          "id": "pollInterval",
+          "type": "number",
+          "label": {
+            "en": "Update interval (seconds)"
+          },
+          "value": 10,
+          "min": 5,
+          "max": 300,
+          "hint": {
+            "en": "How often Homey polls evcc for updates. Devices on the same evcc instance share one request."
+          }
+        }
+      ],
+      "id": "meter"
     },
     {
       "name": {
@@ -1493,6 +2493,244 @@
         }
       ],
       "id": "site"
+    },
+    {
+      "name": {
+        "en": "Smart socket"
+      },
+      "class": "socket",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "capabilities": [
+        "onoff",
+        "evcc_charge_mode",
+        "measure_power",
+        "meter_power",
+        "evcc_session_energy",
+        "evcc_charging"
+      ],
+      "capabilitiesOptions": {
+        "evcc_charge_mode": {
+          "title": {
+            "en": "Mode"
+          },
+          "values": [
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "smart",
+              "title": {
+                "en": "Smart"
+              }
+            },
+            {
+              "id": "now",
+              "title": {
+                "en": "On"
+              }
+            }
+          ]
+        },
+        "onoff": {
+          "title": {
+            "en": "On"
+          }
+        },
+        "measure_power": {
+          "title": {
+            "en": "Power"
+          }
+        },
+        "meter_power": {
+          "title": {
+            "en": "Total energy"
+          }
+        },
+        "evcc_charging": {
+          "title": {
+            "en": "Running"
+          }
+        }
+      },
+      "energy": {
+        "meterPowerImportedCapability": "meter_power"
+      },
+      "images": {
+        "small": "/drivers/socket/assets/images/small.png",
+        "large": "/drivers/socket/assets/images/large.png",
+        "xlarge": "/drivers/socket/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "connect_v8"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "options": {
+            "singular": false
+          },
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "id": "host",
+          "type": "text",
+          "label": {
+            "en": "evcc URL"
+          },
+          "value": "http://",
+          "hint": {
+            "en": "Base URL of your evcc instance, e.g. http://192.168.1.50:7070"
+          }
+        },
+        {
+          "id": "password",
+          "type": "password",
+          "label": {
+            "en": "Password (optional)"
+          },
+          "value": "",
+          "hint": {
+            "en": "Only needed if your evcc instance has a login password configured"
+          }
+        },
+        {
+          "id": "pollInterval",
+          "type": "number",
+          "label": {
+            "en": "Update interval (seconds)"
+          },
+          "value": 10,
+          "min": 5,
+          "max": 300,
+          "hint": {
+            "en": "How often Homey polls evcc for updates. Devices on the same evcc instance share one request."
+          }
+        }
+      ],
+      "id": "socket"
+    },
+    {
+      "name": {
+        "en": "Vehicle"
+      },
+      "class": "car",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "capabilities": [
+        "measure_battery",
+        "ev_charging_state",
+        "evcc_vehicle_range",
+        "evcc_vehicle_odometer",
+        "evcc_target_soc",
+        "evcc_min_soc",
+        "evcc_vehicle_plan",
+        "evcc_vehicle_loadpoint",
+        "evcc_connected",
+        "evcc_charging"
+      ],
+      "capabilitiesOptions": {
+        "measure_battery": {
+          "title": {
+            "en": "Vehicle battery"
+          }
+        },
+        "evcc_target_soc": {
+          "title": {
+            "en": "Charge limit"
+          }
+        },
+        "evcc_connected": {
+          "title": {
+            "en": "At a charging point"
+          }
+        }
+      },
+      "energy": {
+        "electricCar": true
+      },
+      "images": {
+        "small": "/drivers/vehicle/assets/images/small.png",
+        "large": "/drivers/vehicle/assets/images/large.png",
+        "xlarge": "/drivers/vehicle/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "connect_v8"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "options": {
+            "singular": false
+          },
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "id": "host",
+          "type": "text",
+          "label": {
+            "en": "evcc URL"
+          },
+          "value": "http://",
+          "hint": {
+            "en": "Base URL of your evcc instance, e.g. http://192.168.1.50:7070"
+          }
+        },
+        {
+          "id": "password",
+          "type": "password",
+          "label": {
+            "en": "Password (optional)"
+          },
+          "value": "",
+          "hint": {
+            "en": "Only needed if your evcc instance has a login password configured"
+          }
+        },
+        {
+          "id": "pollInterval",
+          "type": "number",
+          "label": {
+            "en": "Update interval (seconds)"
+          },
+          "value": 10,
+          "min": 5,
+          "max": 300,
+          "hint": {
+            "en": "How often Homey polls evcc for updates. Devices on the same evcc instance share one request."
+          }
+        }
+      ],
+      "id": "vehicle"
     }
   ],
   "widgets": {
@@ -1619,6 +2857,20 @@
       "getable": true,
       "setable": true,
       "uiComponent": "slider",
+      "insights": false
+    },
+    "evcc_battery_capacity": {
+      "type": "number",
+      "title": {
+        "en": "Capacity"
+      },
+      "units": {
+        "en": "kWh"
+      },
+      "decimals": 1,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
       "insights": false
     },
     "evcc_battery_control_reset": {
@@ -1822,6 +3074,37 @@
       "chartType": "stepLine",
       "icon": "/drivers/site/assets/home-consumption.svg"
     },
+    "evcc_min_soc": {
+      "type": "number",
+      "title": {
+        "en": "Minimum charge"
+      },
+      "units": {
+        "en": "%"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "decimals": 2,
+      "getable": true,
+      "setable": true,
+      "uiComponent": "slider"
+    },
+    "evcc_session_energy": {
+      "type": "number",
+      "title": {
+        "en": "Session energy"
+      },
+      "units": {
+        "en": "kWh"
+      },
+      "decimals": 2,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/evcc_charging.svg"
+    },
     "evcc_solar_power": {
       "type": "number",
       "title": {
@@ -1853,6 +3136,41 @@
       "getable": true,
       "setable": true,
       "uiComponent": "slider"
+    },
+    "evcc_vehicle_loadpoint": {
+      "type": "string",
+      "title": {
+        "en": "Charging point"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/evcc_charging.svg"
+    },
+    "evcc_vehicle_odometer": {
+      "type": "number",
+      "title": {
+        "en": "Odometer"
+      },
+      "units": {
+        "en": "km"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/evcc_odometer.svg"
+    },
+    "evcc_vehicle_plan": {
+      "type": "string",
+      "title": {
+        "en": "Charging plan"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/evcc_plan.svg"
     },
     "evcc_vehicle_range": {
       "type": "number",

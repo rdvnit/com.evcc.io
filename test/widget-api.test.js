@@ -86,13 +86,15 @@ test('exposes active phases and remaining charge time from the loadpoint poll', 
   }, {
     phasesActive: 3,
     chargeRemainingDuration: 5400,
+    chargedEnergy: 6.2,
   });
 
   const state = await widgetApi.getLoadpoint({ homey, query: { deviceId: 'loadpoint-1' } });
 
   assert.equal(state.phases, 3);
   assert.deepEqual(state.remaining, { value: '1:30', unit: null });
-  assert.equal(state.sessionEnergy, 18.4);
+  // meter_power is the lifetime total now; the widget shows the session energy
+  assert.equal(state.sessionEnergy, 6.2);
 });
 
 test('reports target SoC as whole percent and zero remaining as 0m', async () => {

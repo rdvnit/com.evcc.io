@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Session energy"
+  },
+  "units": {
+    "en": "kWh"
+  },
+  "decimals": 2,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "icon": "/assets/capabilities/evcc_charging.svg"
+}

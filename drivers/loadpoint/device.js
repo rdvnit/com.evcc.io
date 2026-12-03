@@ -94,6 +94,7 @@ class LoadpointDevice extends Homey.Device {
       const lp = loadpoints.find((l) => l.index === this._loadpointIndex);
       if (!lp) throw new Error(`Loadpoint ${this._loadpointIndex} not found on evcc instance`);
 
+      await this._ensureCapabilities();
       await this._syncSchemaCapabilities(lp);
       await this._applyState(lp);
 
@@ -116,6 +117,16 @@ class LoadpointDevice extends Homey.Device {
   async _clearIfSet(capability) {
     if (this.getCapabilityValue(capability) === null) return;
     await this.setCapabilityValue(capability, null).catch((err) => this.error(`setCapabilityValue(${capability})`, err.message));
+  }
+
+  /** Devices paired before session energy got its own sensor lack the capability. */
+  async _ensureCapabilities() {
+    if (this._capabilitiesEnsured) return;
+    if (!this.hasCapability('evcc_session_energy')) {
+      await this.addCapability('evcc_session_energy')
+        .catch((err) => this.error('addCapability(evcc_session_energy)', err.message));
+    }
+    this._capabilitiesEnsured = true;
   }
 
   async _syncSchemaCapabilities(lp) {
@@ -164,7 +175,17 @@ class LoadpointDevice extends Homey.Device {
       await this._clearIfSet('evcc_vehicle_range');
     }
     await this._safeSet('measure_power', lp.chargePower ?? 0);
-    await this._safeSet('meter_power', lp.chargedEnergy ?? 0);
+    // Homey Energy treats meter_power as a lifetime counter, so it must come
+    // from the charger's total import, never from the per-session energy that
+    // resets on every plug-in. Session energy has its own sensor.
+    if (typeof lp.chargeTotalImport === 'number' && lp.chargeTotalImport > 0) {
+      await this._safeSet('meter_power', lp.chargeTotalImport);
+    } else {
+      // No lifetime meter on this charger: clear any stale session value from
+      // older app versions rather than feeding Homey Energy a resetting counter.
+      await this._clearIfSet('meter_power');
+    }
+    await this._safeSet('evcc_session_energy', lp.sessionEnergy ?? lp.chargedEnergy ?? 0);
     await this._safeSet('evcc_connected', lp.connected);
     await this._safeSet('evcc_charging', lp.charging);
 

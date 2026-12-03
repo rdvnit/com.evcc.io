@@ -1,0 +1,14 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Capacity"
+  },
+  "units": {
+    "en": "kWh"
+  },
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": false
+}

@@ -6,7 +6,7 @@ const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
 
-const drivers = ['battery', 'loadpoint', 'site'];
+const drivers = ['battery', 'battery_unit', 'heatpump', 'loadpoint', 'meter', 'site', 'socket', 'vehicle'];
 const pages = Object.fromEntries(drivers.map((driver) => [
   driver,
   fs.readFileSync(path.join(__dirname, '..', 'drivers', driver, 'pair',

@@ -1,0 +1,108 @@
+{
+  "name": {
+    "en": "Single battery"
+  },
+  "class": "battery",
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "capabilities": [
+    "measure_power",
+    "measure_battery",
+    "battery_charging_state",
+    "evcc_battery_capacity",
+    "meter_power.charged",
+    "meter_power.discharged"
+  ],
+  "capabilitiesOptions": {
+    "measure_power": {
+      "title": {
+        "en": "Battery power"
+      }
+    },
+    "measure_battery": {
+      "title": {
+        "en": "Battery level"
+      }
+    },
+    "meter_power.charged": {
+      "title": {
+        "en": "Energy charged"
+      }
+    },
+    "meter_power.discharged": {
+      "title": {
+        "en": "Energy discharged"
+      }
+    }
+  },
+  "energy": {
+    "homeBattery": true,
+    "meterPowerImportedCapability": "meter_power.charged",
+    "meterPowerExportedCapability": "meter_power.discharged"
+  },
+  "images": {
+    "small": "/drivers/battery_unit/assets/images/small.png",
+    "large": "/drivers/battery_unit/assets/images/large.png",
+    "xlarge": "/drivers/battery_unit/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "connect_v8"
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "options": {
+        "singular": false
+      },
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "settings": [
+    {
+      "id": "host",
+      "type": "text",
+      "label": {
+        "en": "evcc URL"
+      },
+      "value": "http://",
+      "hint": {
+        "en": "Base URL of your evcc instance, e.g. http://192.168.1.50:7070"
+      }
+    },
+    {
+      "id": "password",
+      "type": "password",
+      "label": {
+        "en": "Password (optional)"
+      },
+      "value": "",
+      "hint": {
+        "en": "Only needed if your evcc instance has a login password configured"
+      }
+    },
+    {
+      "id": "pollInterval",
+      "type": "number",
+      "label": {
+        "en": "Update interval (seconds)"
+      },
+      "value": 10,
+      "min": 5,
+      "max": 300,
+      "hint": {
+        "en": "How often Homey polls evcc for updates. Devices on the same evcc instance share one request."
+      }
+    }
+  ]
+}

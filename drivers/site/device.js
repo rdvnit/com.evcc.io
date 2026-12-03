@@ -66,10 +66,13 @@ class SiteDevice extends Homey.Device {
       this._prevSite = site;
 
       if (!this.getAvailable()) await this.setAvailable();
+      this._lastPollError = null;
       return { site, loadpoints };
     } catch (err) {
       this.error('evcc poll error:', err.message);
+      this._lastPollError = err.message;
       await this.setUnavailable(err.message).catch(() => {});
+      return null;
     }
   }
 

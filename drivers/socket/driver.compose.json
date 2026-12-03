@@ -1,0 +1,131 @@
+{
+  "name": {
+    "en": "Smart socket"
+  },
+  "class": "socket",
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "capabilities": [
+    "onoff",
+    "evcc_charge_mode",
+    "measure_power",
+    "meter_power",
+    "evcc_session_energy",
+    "evcc_charging"
+  ],
+  "capabilitiesOptions": {
+    "evcc_charge_mode": {
+      "title": {
+        "en": "Mode"
+      },
+      "values": [
+        {
+          "id": "off",
+          "title": {
+            "en": "Off"
+          }
+        },
+        {
+          "id": "smart",
+          "title": {
+            "en": "Smart"
+          }
+        },
+        {
+          "id": "now",
+          "title": {
+            "en": "On"
+          }
+        }
+      ]
+    },
+    "onoff": {
+      "title": {
+        "en": "On"
+      }
+    },
+    "measure_power": {
+      "title": {
+        "en": "Power"
+      }
+    },
+    "meter_power": {
+      "title": {
+        "en": "Total energy"
+      }
+    },
+    "evcc_charging": {
+      "title": {
+        "en": "Running"
+      }
+    }
+  },
+  "energy": {
+    "meterPowerImportedCapability": "meter_power"
+  },
+  "images": {
+    "small": "/drivers/socket/assets/images/small.png",
+    "large": "/drivers/socket/assets/images/large.png",
+    "xlarge": "/drivers/socket/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "connect_v8"
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "options": {
+        "singular": false
+      },
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "settings": [
+    {
+      "id": "host",
+      "type": "text",
+      "label": {
+        "en": "evcc URL"
+      },
+      "value": "http://",
+      "hint": {
+        "en": "Base URL of your evcc instance, e.g. http://192.168.1.50:7070"
+      }
+    },
+    {
+      "id": "password",
+      "type": "password",
+      "label": {
+        "en": "Password (optional)"
+      },
+      "value": "",
+      "hint": {
+        "en": "Only needed if your evcc instance has a login password configured"
+      }
+    },
+    {
+      "id": "pollInterval",
+      "type": "number",
+      "label": {
+        "en": "Update interval (seconds)"
+      },
+      "value": 10,
+      "min": 5,
+      "max": 300,
+      "hint": {
+        "en": "How often Homey polls evcc for updates. Devices on the same evcc instance share one request."
+      }
+    }
+  ]
+}

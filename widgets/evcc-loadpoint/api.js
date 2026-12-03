@@ -20,7 +20,9 @@ function formatRemaining(seconds) {
 function renderState(device, lp) {
   const connected = Boolean(device.getCapabilityValue('evcc_connected'));
   const soc = device.getCapabilityValue('measure_battery');
-  const sessionEnergy = device.getCapabilityValue('meter_power');
+  const sessionEnergy = lp && typeof lp.chargedEnergy === 'number'
+    ? lp.chargedEnergy
+    : device.getCapabilityValue('evcc_session_energy');
   const power = device.getCapabilityValue('measure_power');
   const reportedCharging = Boolean(device.getCapabilityValue('evcc_charging'));
   const targetSoc = device.getCapabilityValue('evcc_target_soc');

@@ -95,6 +95,59 @@ class EvccApp extends Homey.App {
 
     flow.getConditionCard('site_is_exporting')
       .registerRunListener(async (args) => (args.device.getCapabilityValue('evcc_grid_power') || 0) < 0);
+
+    this._registerVehicleFlowCards();
+    this._registerApplianceFlowCards('heatpump');
+    this._registerApplianceFlowCards('socket');
+
+    flow.getActionCard('heatpump_set_temperature_limit')
+      .registerRunListener(async (args) => args.device.setTemperatureLimit(args.temperature));
+  }
+
+  _registerVehicleFlowCards() {
+    const flow = this.homey.flow;
+
+    flow.getActionCard('set_vehicle_limit_soc')
+      .registerRunListener(async (args) => args.device.setLimitSoc(args.soc));
+
+    flow.getActionCard('set_vehicle_min_soc')
+      .registerRunListener(async (args) => args.device.setMinSoc(args.soc));
+
+    flow.getActionCard('set_vehicle_plan')
+      .registerRunListener(async (args) => args.device.setPlan(args.soc, args.time));
+
+    flow.getActionCard('clear_vehicle_plan')
+      .registerRunListener(async (args) => args.device.clearPlan());
+
+    flow.getActionCard('assign_vehicle_loadpoint')
+      .registerRunListener(async (args) => args.device.assignToLoadpoint(args.loadpoint.id))
+      .registerArgumentAutocompleteListener('loadpoint', async (query, args) => {
+        const loadpoints = await args.device.listLoadpoints();
+        const q = String(query || '').toLowerCase();
+        return loadpoints.filter((lp) => lp.name.toLowerCase().includes(q));
+      });
+
+    flow.getConditionCard('vehicle_is_plugged_in')
+      .registerRunListener(async (args) => args.device.isConnected());
+
+    flow.getConditionCard('vehicle_has_plan')
+      .registerRunListener(async (args) => args.device.hasPlan());
+  }
+
+  _registerApplianceFlowCards(prefix) {
+    const flow = this.homey.flow;
+
+    flow.getDeviceTriggerCard(`${prefix}_mode_changed`)
+      .registerRunListener(async (args, state) => args.mode === state.mode);
+
+    flow.getActionCard(`${prefix}_set_mode`)
+      .registerRunListener(async (args) => args.device.setMode(args.mode));
+
+    flow.getConditionCard(`${prefix}_mode_is`)
+      .registerRunListener(async (args) => args.device.isMode(args.mode));
+
+    flow.getConditionCard(`${prefix}_is_running`)
+      .registerRunListener(async (args) => args.device.isRunning());
   }
 
 }
