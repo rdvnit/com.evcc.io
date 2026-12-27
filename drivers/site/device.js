@@ -62,12 +62,41 @@ class SiteDevice extends Homey.Device {
       if (site.gridConfigured) await this._safeSet('evcc_grid_power', site.gridPower ?? 0);
       await this._safeSet('evcc_home_power', site.homePower ?? 0);
 
+      this._triggerFlowChanges(site);
+      this._prevSite = site;
+
       if (!this.getAvailable()) await this.setAvailable();
       return { site, loadpoints };
     } catch (err) {
       this.error('evcc poll error:', err.message);
       await this.setUnavailable(err.message).catch(() => {});
     }
+  }
+
+  _triggerFlowChanges(site) {
+    const prev = this._prevSite;
+    if (!prev) return;
+    const flow = this.homey.flow;
+    const fire = (cardId, power) => {
+      flow.getDeviceTriggerCard(cardId)
+        .trigger(this, { power })
+        .catch((err) => this.error(err));
+    };
+
+    const solar = site.pvPower ?? 0;
+    const home = site.homePower ?? 0;
+    if ((prev.pvPower ?? 0) !== solar) fire('site_solar_power_changed', solar);
+    if ((prev.homePower ?? 0) !== home) fire('site_home_power_changed', home);
+
+    if (!site.gridConfigured || typeof site.gridPower !== 'number') return;
+    const grid = site.gridPower;
+    const prevGrid = typeof prev.gridPower === 'number' ? prev.gridPower : null;
+    if (prevGrid !== grid) fire('site_grid_power_changed', grid);
+    if (prevGrid === null) return;
+
+    // evcc reports grid power as positive while importing and negative while exporting.
+    if (prevGrid >= 0 && grid < 0) fire('site_started_exporting', Math.abs(grid));
+    if (prevGrid <= 0 && grid > 0) fire('site_started_importing', grid);
   }
 
   async onSettings({ newSettings, changedKeys }) {

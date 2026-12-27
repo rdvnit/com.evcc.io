@@ -20,6 +20,10 @@ control charging as part of your Homey flows and dashboards.
   settings when a home battery is configured
 - Flow cards to set charge mode, target SoC, and min/max charging current
 - Flow conditions for charge mode, charging state, and connection state
+- Site flow cards: triggers when solar production, grid power or home
+  consumption changes (with the value as a token), when the home starts
+  exporting to or importing from the grid, and conditions to check whether
+  a value is above a threshold or the home is exporting
 - Local polling, no cloud dependency — works entirely on your LAN
 
 ## Requirements
