@@ -328,6 +328,124 @@
             "filter": "driver_id=loadpoint"
           }
         ]
+      },
+      {
+        "id": "site_solar_power_changed",
+        "title": {
+          "en": "Solar production changed"
+        },
+        "tokens": [
+          {
+            "name": "power",
+            "type": "number",
+            "title": {
+              "en": "Solar production (W)"
+            },
+            "example": 1500
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=site"
+          }
+        ]
+      },
+      {
+        "id": "site_grid_power_changed",
+        "title": {
+          "en": "Grid power changed"
+        },
+        "tokens": [
+          {
+            "name": "power",
+            "type": "number",
+            "title": {
+              "en": "Grid power (W)"
+            },
+            "example": 1500
+          }
+        ],
+        "hint": {
+          "en": "Positive values mean importing from the grid, negative values mean exporting to the grid."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=site"
+          }
+        ]
+      },
+      {
+        "id": "site_home_power_changed",
+        "title": {
+          "en": "Home consumption changed"
+        },
+        "tokens": [
+          {
+            "name": "power",
+            "type": "number",
+            "title": {
+              "en": "Home consumption (W)"
+            },
+            "example": 1500
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=site"
+          }
+        ]
+      },
+      {
+        "id": "site_started_exporting",
+        "title": {
+          "en": "Started exporting to the grid"
+        },
+        "tokens": [
+          {
+            "name": "power",
+            "type": "number",
+            "title": {
+              "en": "Exported power (W)"
+            },
+            "example": 1500
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=site"
+          }
+        ]
+      },
+      {
+        "id": "site_started_importing",
+        "title": {
+          "en": "Started importing from the grid"
+        },
+        "tokens": [
+          {
+            "name": "power",
+            "type": "number",
+            "title": {
+              "en": "Imported power (W)"
+            },
+            "example": 1500
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=site"
+          }
+        ]
       }
     ],
     "conditions": [
@@ -534,6 +652,100 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=loadpoint"
+          }
+        ]
+      },
+      {
+        "id": "site_solar_power_above",
+        "title": {
+          "en": "Solar production !{{is|is not}} above a value"
+        },
+        "titleFormatted": {
+          "en": "Solar production !{{is|is not}} above [[power]] W"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=site"
+          },
+          {
+            "name": "power",
+            "type": "number",
+            "title": {
+              "en": "Power (W)"
+            },
+            "placeholder": {
+              "en": "1000"
+            },
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "site_grid_power_above",
+        "title": {
+          "en": "Grid power !{{is|is not}} above a value"
+        },
+        "titleFormatted": {
+          "en": "Grid power !{{is|is not}} above [[power]] W"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=site"
+          },
+          {
+            "name": "power",
+            "type": "number",
+            "title": {
+              "en": "Power (W)"
+            },
+            "placeholder": {
+              "en": "1000"
+            },
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "site_home_power_above",
+        "title": {
+          "en": "Home consumption !{{is|is not}} above a value"
+        },
+        "titleFormatted": {
+          "en": "Home consumption !{{is|is not}} above [[power]] W"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=site"
+          },
+          {
+            "name": "power",
+            "type": "number",
+            "title": {
+              "en": "Power (W)"
+            },
+            "placeholder": {
+              "en": "1000"
+            },
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "site_is_exporting",
+        "title": {
+          "en": "!{{Is|Is not}} exporting to the grid"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=site"
           }
         ]
       }
