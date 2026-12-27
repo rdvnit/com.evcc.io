@@ -77,3 +77,9 @@ instance's URL (e.g. `http://192.168.1.50:7070`) plus the optional password.
 
 This app is a community integration and is not officially affiliated with
 the evcc project.
+
+## Credits
+
+The Vehicle device icon is "Car3" from
+[Shopicons](https://github.com/H2D2-Design/h2d2-shopicons) by H2D2 Design,
+licensed under the Apache License 2.0. evcc uses the same icon for cars.
