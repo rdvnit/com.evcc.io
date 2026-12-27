@@ -79,10 +79,10 @@ class EvccApp extends Homey.App {
       .registerRunListener(async (args) => Boolean(args.device.getCapabilityValue('evcc_battery_discharge_control')));
 
     flow.getConditionCard('battery_is_charging')
-      .registerRunListener(async (args) => (args.device.getCapabilityValue('measure_power') || 0) < 0);
+      .registerRunListener(async (args) => args.device.getBatteryPower() < 0);
 
     flow.getConditionCard('battery_is_discharging')
-      .registerRunListener(async (args) => (args.device.getCapabilityValue('measure_power') || 0) > 0);
+      .registerRunListener(async (args) => args.device.getBatteryPower() > 0);
 
     flow.getConditionCard('site_solar_power_above')
       .registerRunListener(async (args) => (args.device.getCapabilityValue('evcc_solar_power') || 0) > args.power);

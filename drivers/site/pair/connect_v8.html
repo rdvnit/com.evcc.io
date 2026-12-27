@@ -325,8 +325,8 @@
         <h1>Connect to EVCC</h1>
         <p class="evcc-intro">Enter the address of your EVCC instance. Homey will verify the connection before showing available devices.</p>
         <div class="evcc-field">
-            <label for="evcc-host">EVCC URL</label>
-            <input type="url" id="evcc-host" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="http://192.168.1.50:7070">
+            <label for="evcc-host">EVCC address or URL</label>
+            <input type="text" id="evcc-host" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="192.168.1.50:7070 or evcc.local:7070">
         </div>
         <button class="evcc-password-toggle" id="evcc-password-toggle" type="button" aria-expanded="false" aria-controls="evcc-password-field">
       <span class="evcc-switch" aria-hidden="true"></span>
@@ -391,7 +391,7 @@
         statusEl.className = 'evcc-status';
         statusEl.textContent = '';
         if (!host) {
-            statusEl.textContent = 'Please enter the evcc URL.';
+            statusEl.textContent = 'Please enter the evcc address or URL.';
             statusEl.classList.add('error');
             hostInput.focus();
             return;
@@ -412,7 +412,7 @@
             Homey.showView('list_devices');
         } catch (err) {
             statusEl.classList.add('error');
-            statusEl.textContent = (err && err.message) || 'Could not connect to evcc. Check the URL and try again.';
+            statusEl.textContent = (err && err.message) || 'Could not connect to evcc. Check the address and try again.';
         } finally {
             submitBtn.disabled = false;
             submitLabel.textContent = 'Connect';

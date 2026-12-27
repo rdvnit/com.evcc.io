@@ -35,7 +35,7 @@
     "xlarge": "/assets/images/xlarge.png"
   },
   "author": {
-    "name": "evcc Homey App"
+    "name": "Ridvan Ermis"
   },
   "bugs": {
     "url": "https://github.com/rdvnit/com.evcc.io/issues"
@@ -1270,6 +1270,17 @@
           "value": 10,
           "min": 5,
           "max": 300
+        },
+        {
+          "id": "invertBatteryPower",
+          "type": "checkbox",
+          "label": {
+            "en": "Reverse battery power values"
+          },
+          "value": false,
+          "hint": {
+            "en": "Changes only the Homey reported power sign. Does not change evcc state or battery controls."
+          }
         },
         {
           "id": "enabled",

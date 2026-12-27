@@ -131,6 +131,17 @@
       "max": 300
     },
     {
+      "id": "invertBatteryPower",
+      "type": "checkbox",
+      "label": {
+        "en": "Reverse battery power values"
+      },
+      "value": false,
+      "hint": {
+        "en": "Changes only the Homey reported power sign. Does not change evcc state or battery controls."
+      }
+    },
+    {
       "id": "enabled",
       "type": "checkbox",
       "label": {

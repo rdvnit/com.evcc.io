@@ -13,5 +13,8 @@
   },
   "1.2.0": {
     "en": "Added compatibility with evcc Smart mode and Always Charge while preserving existing automations, and improved pairing pages with reliable light and dark mode device selection."
+  },
+  "1.2.1": {
+    "en": "Added an optional battery power sign reversal setting, kept battery charging and discharging Flow conditions aligned with evcc regardless of that setting, and improved pairing with bare IP addresses and DNS hostnames."
   }
 }

@@ -79,9 +79,39 @@ class BatteryDevice extends Homey.Device {
     await this.setCapabilityValue(capability, value).catch((err) => this.error(`setCapabilityValue(${capability})`, err.message));
   }
 
-  async _poll() {
+  getBatteryPower() {
+    if (!this.hasCapability('measure_power')) return 0;
+    // Flow direction uses evcc's sign, not the optional Homey display sign.
+    if (typeof this._batteryPower === 'number') return this._batteryPower;
+    // Before the first successful poll, interpret the persisted capability.
+    const power = this.getCapabilityValue('measure_power') || 0;
+    return this.getSettings().invertBatteryPower === true ? -power : power;
+  }
+
+  _enqueuePollOperation(operation) {
+    const result = (this._pollQueue || Promise.resolve()).then(operation);
+    // Keep the queue usable even if an operation rejects.
+    this._pollQueue = result.catch(() => {});
+    return result;
+  }
+
+  _poll() {
+    // Coalesce queued/running background ticks, never authoritative settings work.
+    if (!this._pendingPoll) {
+      this._pendingPoll = this._enqueuePollOperation(async () => {
+        try {
+          await this._refreshBattery();
+        } finally {
+          this._pendingPoll = null;
+        }
+      });
+    }
+    return this._pendingPoll;
+  }
+
+  async _refreshBattery() {
     try {
-      const settings = this.getSettings();
+      const settings = this._pollSettings || this.getSettings();
       const enabled = settings.enabled !== false;
       const rawState = await this._api.getState();
       const { site } = normalizeState(rawState);
@@ -108,7 +138,11 @@ class BatteryDevice extends Homey.Device {
         return;
       }
 
-      await this._safeSet('measure_power', site.batteryPower ?? 0);
+      const batteryPower = site.batteryPower ?? 0;
+      const reportedPower = batteryPower === 0 ? 0 : settings.invertBatteryPower === true ? -batteryPower : batteryPower;
+      // Set before publishing/triggering: onSettings may still expose old settings.
+      this._batteryPower = batteryPower;
+      await this._safeSet('measure_power', reportedPower);
       await this._safeSet('measure_battery', site.batterySoc);
       await this._safeSet('evcc_battery_discharge_control', site.batteryDischargeControl);
       await this._safeSet('evcc_battery_mode', site.batteryMode || 'unknown');
@@ -199,14 +233,20 @@ class BatteryDevice extends Homey.Device {
 
   async resetBatteryControl() {
     await this._api.resetBatteryMode();
-    await this._poll();
+    await this._enqueuePollOperation(() => this._refreshBattery());
   }
 
   async onSettings({ newSettings, changedKeys }) {
-    if (changedKeys.includes('host')) this._api.setHost(newSettings.host);
-    if (changedKeys.includes('password')) this._api.setPassword(newSettings.password);
-    if (changedKeys.includes('pollInterval')) this._startPolling(newSettings.pollInterval);
-    await this._poll();
+    const settings = { ...newSettings };
+    await this._enqueuePollOperation(async () => {
+      if (changedKeys.includes('host')) this._api.setHost(settings.host);
+      if (changedKeys.includes('password')) this._api.setPassword(settings.password);
+      if (changedKeys.includes('pollInterval')) this._startPolling(settings.pollInterval);
+      // Homey may still return old settings until onSettings resolves.
+      this._pollSettings = settings;
+      // A settings refresh is distinct and runs after all prior publications.
+      await this._refreshBattery();
+    });
   }
 
   async onDeleted() {
